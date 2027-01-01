@@ -23,7 +23,7 @@ internal class ReaderViewHandlersActions @Inject constructor() {
 
     suspend fun doMaintainStartPosition(fn: suspend () -> Unit) {
         withContext(Dispatchers.Main.immediate) {
-            maintainStartPosition?.invoke(fn)
+            maintainStartPosition?.invoke(fn) ?: fn()
         }
     }
 
