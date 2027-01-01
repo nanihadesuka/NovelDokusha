@@ -300,7 +300,10 @@ internal class ReaderChaptersLoader(
     private suspend fun loadPreviousChapter() = withContext(Dispatchers.Main.immediate) {
         readerState = ReaderState.LOADING
 
-        val firstItem = items.firstOrNull()!!
+        val firstItem = items.firstOrNull() ?: run {
+            readerState = ReaderState.IDLE
+            return@withContext
+        }
         if (firstItem is ReaderItem.BookStart) {
             readerState = ReaderState.IDLE
             return@withContext
@@ -362,7 +365,10 @@ internal class ReaderChaptersLoader(
     private suspend fun loadNextChapter() = withContext(Dispatchers.Main.immediate) {
         readerState = ReaderState.LOADING
 
-        val lastItem = items.lastOrNull()!!
+        val lastItem = items.lastOrNull() ?: run {
+            readerState = ReaderState.IDLE
+            return@withContext
+        }
         if (lastItem is ReaderItem.BookEnd) {
             readerState = ReaderState.IDLE
             return@withContext
